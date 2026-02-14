@@ -1,0 +1,234 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+:root {
+  --bg-primary-color: #0c0c0c;
+  --bg-food-color: #ff3b3b;
+  --text-primary-color: #f0f0f0;
+  --border-primary-color: #333333;
+}
+
+html {
+  background-color: var(--bg-primary-color);
+  color: var(--text-primary-color);
+  font-family: system-ui, sans-serif;
+}
+
+main,
+section {
+  height: 100%;
+}
+
+section {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===INFO BAR=== */
+
+.infos {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info {
+  padding: 8px 16px;
+  border: 1px solid var(--border-primary-color);
+  border-radius: 8px;
+}
+
+/* ===BOARD=== */
+
+.board {
+  border: 1px solid var(--border-primary-color);
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
+}
+
+.block {
+  border: 1px solid var(--border-primary-color);
+  border-radius: 8px;
+  transition: 0.1s linear;
+}
+
+/* ===SNAKE BODY=== */
+.fill {
+  background-color: #e6e6e6;
+}
+
+/* ===SNAKE HEAD=== */
+.head {
+  background-color: #00ff88;
+  box-shadow:
+    0 0 10px #00ff88,
+    0 0 20px #00ff88;
+}
+
+/* ===FOOD=== */
+.food {
+  background-color: var(--bg-food-color);
+  box-shadow:
+    0 0 8px var(--bg-food-color),
+    0 0 16px var(--bg-food-color);
+}
+
+/* ===MODAL=== */
+
+.modal {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  background-color: #35353587;
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  width: 400px;
+  max-width: 90%;
+  padding: 30px;
+  border: 2px solid #7a6c6c;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal .start-game,
+.modal .game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.modal .game-over {
+  display: none;
+}
+
+/* ===NEON TITLE=== */
+
+.fancy-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #00ffcc;
+
+  text-shadow:
+    0 0 20px #00ffcc,
+    0 0 40px #00ffcc;
+}
+
+/* ===BUTTON BASE=== */
+
+button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline-offset: 4px;
+  transition: filter 250ms;
+}
+
+.shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: hsl(0deg 0% 0% / 0.25);
+  transform: translateY(2px);
+  transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
+}
+
+.edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.front {
+  display: block;
+  position: relative;
+  padding: 12px 27px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  color: white;
+  transform: translateY(-4px);
+  transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
+}
+
+button:hover .front {
+  transform: translateY(-6px);
+}
+
+button:active .front {
+  transform: translateY(-2px);
+}
+
+button:hover .shadow {
+  transform: translateY(4px);
+}
+
+button:active .shadow {
+  transform: translateY(1px);
+}
+
+/* ===START BUTTON=== */
+
+.btn-start .edge {
+  background: linear-gradient(
+    to left,
+    hsl(140, 100%, 20%),
+    hsl(140, 100%, 40%),
+    hsl(140, 100%, 20%)
+  );
+}
+
+.btn-start .front {
+  background: hsl(140, 100%, 35%);
+}
+
+/* ===RESTART BUTTON=== */
+
+.btn-restart .edge {
+  background: linear-gradient(
+    to left,
+    hsl(0, 100%, 25%),
+    hsl(0, 100%, 50%),
+    hsl(0, 100%, 25%)
+  );
+}
+
+.btn-restart .front {
+  background: hsl(0, 100%, 45%);
+}
+
+
